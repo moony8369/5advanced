@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5형식 문장 심화학습</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --success-color: #2ec4b6;
+            --danger-color: #e63946;
+            --background-color: #f4f7f6;
+            --card-color: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            background-color: var(--card-color);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 650px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 26px;
+            margin-top: 0;
+            margin-bottom: 5px;
+            text-align: center;
+        }
+
+        .author-tag {
+            text-align: center;
+            font-size: 14px;
+            color: #777;
+            font-style: italic;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1e8ed;
+        }
+
+        .progress-box {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .quiz-section {
+            margin-bottom: 25px;
+        }
+
+        .korean-hint {
+            font-size: 19px;
+            font-weight: bold;
+            color: #222;
+            margin-bottom: 15px;
+            line-height: 1.4;
+            background-color: #eef3f7;
+            padding: 12px;
+            border-left: 5px solid var(--primary-color);
+            border-radius: 4px;
+        }
+
+        .word-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background-color: #f8f9fa;
+            border: 2px dashed #ced4da;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            min-height: 50px;
+            align-items: center;
+        }
+
+        .word-card {
+            background-color: #ffffff;
+            border: 1px solid #b4c6d8;
+            border-radius: 6px;
+            padding: 10px 16px;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            font-size: 15px;
+        }
+
+        .word-card:hover {
+            background-color: #e3edf7;
+            transform: translateY(-2px);
+            border-color: var(--primary-color);
+        }
+
+        .word-card.used {
+            opacity: 0.3;
+            cursor: not-allowed;
+            transform: none;
+            background-color: #e9ecef;
+        }
+
+        .input-section {
+            margin-bottom: 20px;
+        }
+
+        .answer-area {
+            background-color: #fff;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 60px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+            flex: 0.4;
+        }
+
+        .btn-check {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        .btn-check:hover { background-color: var(--secondary-color); }
+        .btn-reset:hover { background-color: #5a6268; }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .result-box.correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result-box.wrong {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .next-box {
+            margin-top: 15px;
+            display: none;
+        }
+
+        .btn-next {
+            background-color: var(--success-color);
+            color: white;
+            width: 100%;
+        }
+        .btn-next:hover { background-color: #24b2a5; }
+        
+        .badge-review {
+            background-color: var(--danger-color);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <h1>📝 5형식 문장 심화학습</h1>
+    <div class="author-tag">made by E.T. Moon 🌙</div>
+
+    <div class="progress-box">
+        <div>진행 상황: <span id="current-display">1</span> / <span id="total-display">50</span> <span id="review-tag"></span></div>
+        <div>남은 문제 수: <span id="remaining-count">50</span>문항</div>
+    </div>
+    
+    <div class="quiz-section">
+        <div class="korean-hint" id="korean-text">로딩 중...</div>
+        <div class="word-pool" id="word-pool"></div>
+    </div>
+
+    <div class="input-section">
+        <label style="font-size: 13px; color: #666; display: block; margin-bottom: 6px; font-weight: bold;"> 아래 블럭을 클릭하여 문장을 완성하세요:</label>
+        <div class="answer-area" id="answer-area"></div>
+    </div>
+
+    <div class="action-buttons">
+        <button class="btn-reset" onclick="resetAnswer()">초기화</button>
+        <button class="btn-check" onclick="checkAnswer()">정답 확인</button>
+    </div>
+
+    <div class="result-box" id="result-box"></div>
+    
+    <div class="next-box" id="next-box">
+        <button class="btn-next" onclick="nextQuestion()">다음 문장 진행 ▶</button>
+    </div>
+</div>
+
+<script>
+    // 50가지 5형식 심화 학습 데이터 (모든 단어가 띄어쓰기 기준으로 낱개 분리됨)
+    const masterDataset = [
+        // --- To 부정사를 목적격보어로 쓰는 동사 (1~25) ---
+        { kr: "부모님은 내가 밖에 나가도록 허락하셨다.", words: ["My", "parents", "allowed", "me", "to", "go", "outside."], answer: "My parents allowed me to go outside." },
+        { kr: "선생님은 우리에게 교실을 청소하라고 하셨다.", words: ["The", "teacher", "asked", "us", "to", "clean", "the", "classroom."], answer: "The teacher asked us to clean the classroom." },
+        { kr: "의사는 그에게 담배를 끊으라고 조언했다.", words: ["The", "doctor", "advised", "him", "to", "stop", "smoking."], answer: "The doctor advised him to stop smoking." },
+        { kr: "그녀는 아들이 조종사가 되기를 원한다.", words: ["She", "wants", "her", "son", "to", "become", "a", "pilot."], answer: "She wants her son to become a pilot." },
+        { kr: "나는 네가 나를 도와주기를 원한다.", words: ["I", "want", "you", "to", "help", "me."], answer: "I want you to help me." },
+        { kr: "경찰관은 그들에게 멈추라고 말했다.", words: ["The", "police", "officer", "told", "them", "to", "stop."], answer: "The police officer told them to stop." },
+        { kr: "그의 부모님은 그에게 밤새 공부하도록 강요하셨다.", words: ["His", "parents", "forced", "him", "to", "study", "all", "night."], answer: "His parents forced him to study all night." },
+        { kr: "의사는 나에게 충분한 수면을 취하라고 조언했다.", words: ["The", "doctor", "advised", "me", "to", "get", "enough", "sleep."], answer: "The doctor advised me to get enough sleep." },
+        { kr: "부모님은 내가 하루 종일 게임을 하도록 허락하셨다.", words: ["My", "parents", "allowed", "me", "to", "play", "games", "all", "day."], answer: "My parents allowed me to play games all day." },
+        { kr: "나는 엄마에게 맛있는 쿠키를 만들어 달라고 요청했다.", words: ["I", "asked", "my", "mom", "to", "make", "yummy", "cookies."], answer: "I asked my mom to make yummy cookies." },
+        { kr: "상사는 나에게 그 일을 끝내라고 명령했다.", words: ["The", "boss", "ordered", "me", "to", "finish", "the", "work."], answer: "The boss ordered me to finish the work." },
+        { kr: "나는 그에게 문을 닫지 말라고 부탁했다.", words: ["I", "asked", "him", "not", "to", "close", "the", "door."], answer: "I asked him not to close the door." },
+        { kr: "그녀는 친구에게 그 비싼 가방을 사지 말라고 조언했다.", words: ["She", "advised", "her", "friend", "not", "to", "buy", "the", "expensive", "bag."], answer: "She advised her friend not to buy the expensive bag." },
+        { kr: "선생님은 학생들에게 시험 중에 말하지 말라고 명령했다.", words: ["The", "teacher", "ordered", "the", "students", "not", "to", "talk", "during", "the", "exam."], answer: "The teacher ordered the students not to talk during the exam." },
+        { kr: "아버지는 내가 미래에 소프트웨어 엔지니어가 되기를 원하신다.", words: ["My", "father", "wants", "me", "to", "be", "a", "software", "engineer", "in", "the", "future."], answer: "My father wants me to be a software engineer in the future." },
+        { kr: "폭우는 우리가 축구 경기를 취소하도록 강요했다.", words: ["The", "heavy", "rain", "forced", "us", "to", "cancel", "our", "soccer", "match."], answer: "The heavy rain forced us to cancel our soccer match." },
+        { kr: "법은 10대들이 운전하는 것을 허락하지 않는다.", words: ["The", "law", "does", "not", "allow", "teenagers", "to", "drive", "a", "car."], answer: "The law does not allow teenagers to drive a car." },
+        { kr: "그는 나에게 떠나기 전에 창문들을 잠글 것을 상기시켜 주었다.", words: ["He", "reminded", "me", "to", "lock", "the", "windows", "before", "leaving."], answer: "He reminded me to lock the windows before leaving." },
+        { kr: "그 주장은 선장에게 군인들의 행진을 멈추도록 명령했다.", words: ["The", "captain", "ordered", "the", "soldiers", "to", "stop", "marching."], answer: "The captain ordered the soldiers to stop marching." },
+        { kr: "나는 네가 다시는 같은 실수를 하지 않기를 원한다.", words: ["I", "want", "you", "not", "to", "make", "the", "same", "mistake", "again."], answer: "I want you not to make the same mistake again." },
+        { kr: "어머니는 나에게 당장 내 방을 청소하라고 말씀하셨다.", words: ["My", "mother", "told", "me", "to", "clean", "my", "room", "right", "away."], answer: "My mother told me to clean my room right away." },
+        { kr: "코치는 선수들이 최선을 다하도록 격려했다.", words: ["The", "coach", "encouraged", "the", "players", "to", "play", "their", "best."], answer: "The coach encouraged the players to play their best." },
+        { kr: "그녀는 내가 그녀의 비밀을 유지하기를 원한다.", words: ["She", "wants", "me", "to", "keep", "her", "secret."], answer: "She wants me to keep her secret." },
+        { kr: "의사는 나에게 정크푸드를 먹지 말라고 조언했다.", words: ["The", "doctor", "advised", "me", "not", "to", "eat", "junk", "food."], answer: "The doctor advised me not to eat junk food." },
+        { kr: "따뜻한 날씨가 우리를 밖으로 나가고 싶게 만들었다(유도했다).", words: ["The", "warm", "weather", "caused", "us", "to", "go", "outside."], answer: "The warm weather caused us to go outside." },
+
+        // --- 지각동사 관련 패턴 (26~50) ---
+        { kr: "우리는 그 여자가 춤추는 것을 보았다. (동사원형)", words: ["We", "watched", "the", "woman", "dance."], answer: "We watched the woman dance." },
+        { kr: "우리는 그 여자가 춤추고 있는 중인 것을 보았다. (진행형)", words: ["We", "watched", "the", "woman", "dancing."], answer: "We watched the woman dancing." },
+        { kr: "나는 누군가가 문을 두드리는 것을 들었다.", words: ["I", "heard", "someone", "knock", "on", "the", "door."], answer: "I heard someone knock on the door." },
+        { kr: "우리는 태양이 바다 위로 떠오르는 것을 보았다.", words: ["We", "watched", "the", "sun", "rise", "over", "the", "sea."], answer: "We watched the sun rise over the sea." },
+        { kr: "그들은 새가 나무에서 노래하는 것을 들었다.", words: ["They", "listened", "to", "the", "bird", "sing", "in", "the", "tree."], answer: "They listened to the bird sing in the tree." },
+        { kr: "나는 작은 벌레가 내 팔 위로 기어가는 것을 느꼈다.", words: ["I", "felt", "a", "small", "bug", "crawl", "on", "my", "arm."], answer: "I felt a small bug crawl on my arm." },
+        { kr: "그녀는 부엌에서 무언가 타는 냄새를 맡았다.", words: ["She", "smelled", "something", "burn", "in", "the", "kitchen."], answer: "She smelled something burn in the kitchen." },
+        { kr: "나는 내 방이 어머니에 의해 꾸며지는 것을 보았다. (수동)", words: ["I", "saw", "the", "room", "decorated", "by", "my", "mother."], answer: "I saw the room decorated by my mother." },
+        { kr: "그는 뒤에서 그의 이름이 불리는 것을 들었다. (수동)", words: ["He", "heard", "his", "name", "called", "from", "behind."], answer: "He heard his name called from behind." },
+        { kr: "우리는 그 오래된 집이 불에 의해 파괴되는 것을 지켜보았다. (수동)", words: ["We", "watched", "the", "old", "house", "destroyed", "by", "the", "fire."], answer: "We watched the old house destroyed by the fire." },
+        { kr: "나는 어제 그가 길을 걸어가는 것을 보았다.", words: ["I", "saw", "him", "walk", "down", "the", "street", "yesterday."], answer: "I saw him walk down the street yesterday." },
+        { kr: "너는 그녀가 무대 위에서 아름다운 노래를 부르는 것을 들었니?", words: ["Did", "you", "hear", "her", "sing", "the", "beautiful", "song", "on", "the", "stage?"], answer: "Did you hear her sing the beautiful song on the stage?" },
+        { kr: "나는 어둠 속에서 누군가가 나를 빤히 쳐다보는 것을 갑자기 느꼈다.", words: ["I", "suddenly", "felt", "someone", "staring", "at", "me", "in", "the", "dark."], answer: "I suddenly felt someone staring at me in the dark." },
+        { kr: "우리는 밤새도록 빗방울이 창문에 떨어지는 소리를 들었다.", words: ["We", "listened", "to", "the", "rain", "falling", "against", "the", "window", "all", "night."], answer: "We listened to the rain falling against the window all night." },
+        { kr: "그녀는 낯선 사람이 그녀의 집을 지켜보고 있는 것을 알아차렸다.", words: ["She", "noticed", "a", "stranger", "watching", "her", "house."], answer: "She noticed a stranger watching her house." },
+        { kr: "나는 지금 오븐에서 빵이 구워지고 있는 냄새를 맡을 수 있다.", words: ["I", "can", "smell", "the", "bread", "baking", "in", "the", "oven", "right", "now."], answer: "I can smell the bread baking in the oven right now." },
+        { kr: "너는 마술사가 토끼를 사라지게 만드는 것을 보았니?", words: ["Did", "you", "watch", "the", "magician", "make", "the", "rabbit", "disappear?"], answer: "Did you watch the magician make the rabbit disappear?" },
+        { kr: "나는 전화기가 세 번 울리는 소리를 들었다.", words: ["I", "heard", "the", "phone", "ring", "three", "times."], answer: "I heard the phone ring three times." },
+        { kr: "선생님은 한 학생이 수업 시간에 자는 것을 알아차렸다.", words: ["The teacher", "noticed", "a", "student", "sleeping", "during", "the", "class."], answer: "The teacher noticed a student sleeping during the class." },
+        { kr: "무대에 섰을 때 그녀는 심장이 빠르게 뛰는 것을 느꼈다.", words: ["She", "felt", "her", "heart", "beat", "fast", "when", "she", "stood", "on", "the", "stage."], answer: "She felt her heart beat fast when she stood on the stage." },
+        { kr: "나는 주유소에서 직원에 의해 내 차가 세차되는 것을 보았다. (수동)", words: ["I", "watched", "my", "car", "washed", "by", "the", "worker", "at", "the", "gas", "station."], answer: "I watched my car washed by the worker at the gas station." },
+        { kr: "나는 한 소년이 길에서 울고 있는 것을 보았다. (진행강조)", words: ["I", "saw", "a", "boy", "crying", "on", "the", "street."], answer: "I saw a boy crying on the street." },
+        { kr: "너는 누군가가 너의 지갑을 훔치는 것을 느꼈니?", words: ["Did", "you", "feel", "someone", "steal", "your", "wallet?"], answer: "Did you feel someone steal your wallet?" },
+        { kr: "우리는 그녀가 피아노를 연주하는 것을 들었다.", words: ["We", "heard", "her", "play", "the", "piano."], answer: "We heard her play the piano." },
+        { kr: "나는 내 스마트폰이 바닥에 떨어져서 깨지는 것을 보았다. (수동)", words: ["I", "saw", "my", "smartphone", "smashed", "on", "the", "floor."], answer: "I saw my smartphone smashed on the floor." }
+    ];
+
+    let currentQueue = [];
+    let wrongQueue = [];
+    let totalInitialCount = 50; 
+    let
